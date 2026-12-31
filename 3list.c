@@ -131,18 +131,23 @@ void listinsert(listNode* pos, listdatatype x)
 }
 
 
-
-
-void lisidestory(listNode* phead)
+void listdestroy(listNode** pphead)
 {
-  assert(phead);
-  listNode* cur = phead->next;
-  while(cur != phead)
-  {
-    listNode* second = cur->next;
-    free(cur);
-    cur = second;
-  }
+    assert(pphead != NULL);
+    assert(*pphead != NULL);
+
+    listNode* phead = *pphead;
+    listNode* cur = phead->next;
+
+    while(cur != phead)
+    {
+        listNode* next = cur->next;
+        free(cur);
+        cur = next;
+    }
+
+    free(phead);
+    *pphead = NULL;
 }
 
 

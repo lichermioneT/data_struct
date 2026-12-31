@@ -36,6 +36,7 @@ slistnode* buyListNode(slistdatatype x)
 void slistpushback(slistnode** ps, slistdatatype x)
 {
   // 开一个节点存储数据
+  assert(ps != NULL);
   slistnode* newnode = buyListNode(x);
 
   if((*ps) == NULL)
@@ -44,14 +45,12 @@ void slistpushback(slistnode** ps, slistdatatype x)
   }
   else 
   {
-    slistnode* tail = NULL;
     slistnode* cur = *ps;
-    while(cur != NULL)
+    while(cur->next != NULL)
     {
-        tail = cur;
         cur = cur->next;
     }
-    tail->next = newnode;
+    cur->next = newnode;
   }
 }
 
@@ -133,6 +132,18 @@ void slistInsertAfter(slistnode* pos, slistdatatype x)
 
 }
 
+void slistDestroy(slistnode** ps)
+{
+    assert(ps != NULL);
+    slistnode* cur = *ps;
+    while(cur != NULL)
+    {
+        slistnode* next = cur->next;
+        free(cur);
+        cur = next;
+    }
+    *ps = NULL;
+}
 
 
 int main()
@@ -178,15 +189,17 @@ int main()
   if(node != NULL)
   {
     node->data = 777;
+    slistInsertAfter(node, 8888); // 
   }
   slistprint(phead);
 
-  slistInsertAfter(node, 8888);
 
   slistprint(phead);
   
   node =  slistFind(phead, 1);
   slistInsertAfter(node, 8888);
   slistprint(phead);
+
+  slistDestroy(&phead);
   return 0;
 }

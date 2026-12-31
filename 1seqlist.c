@@ -42,6 +42,7 @@ typedef struct seqList
 // 初始化数据
 void seqInit(seqList* ps)
 {
+    assert(ps != NULL);
     seqListDataType* temp = (seqListDataType*)malloc(sizeof(seqListDataType) * 4);
     if(temp == NULL)
     {
@@ -58,7 +59,7 @@ void seqListCheckCapacity(seqList*ps)
     assert(ps != NULL);
     if(ps->size == ps->capacity)
     {   
-        size_t newCapacity = ps->size == 0 ? 4 : ps->capacity*2;
+        size_t newCapacity = ps->capacity == 0 ? 4 : ps->capacity*2;
         seqListDataType* temp = (seqListDataType*)realloc(ps->data, sizeof(seqListDataType) * newCapacity);
         if(temp == NULL)
         {
@@ -114,11 +115,10 @@ void seqListPopFront(seqList* ps)
 void seqListInsert(seqList* ps, size_t pos, seqListDataType x)
 {
   assert(ps != NULL);
-  assert(pos < ps->size);
-  assert(pos >= 0);
+  assert(pos <= ps->size);
 
   seqListCheckCapacity(ps);
-  for(size_t i = ps->size; i < pos; i--)
+  for(size_t i = ps->size; i > pos; i--)
   {
     ps->data[i] = ps->data[i-1];
   }
@@ -129,8 +129,8 @@ void seqListInsert(seqList* ps, size_t pos, seqListDataType x)
 
 void seqListErase(seqList* ps, size_t pos)
 {
-  assert(pos >= 0);
   assert(ps != NULL);
+  assert(pos < ps->size);
   assert(ps->size > 0);
   for(size_t i = pos; i < ps->size-1; i++)
   {
@@ -143,7 +143,6 @@ void seqListErase(seqList* ps, size_t pos)
 int seqListFind(seqList* ps, seqListDataType x)
 {
   assert(ps != NULL);
-  assert(ps->size > 0);
   for(size_t i = 0; i < ps->size; i++)
   {
     if(ps->data[i] == x)
